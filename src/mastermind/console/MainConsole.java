@@ -41,6 +41,50 @@ public class MainConsole {
                 afficherLigne(i + 1, null);
             }
         }
+        //Proteger le compteur 
+        Partie partie = new Partie(new Combinaison("RBRV"));
+        System.out.println("Secret public : " + partie.getSecretPublic());
+        boolean retour1 = partie.proposer("XYZ");
+        System.out.println("Première saisie : " + retour1+ " / " + partie.getNombreEssais());
+        
+        boolean retour2 = partie.proposer("b r r r");
+        System.out.println("Deuxième saisie : " + retour2+ " / " + partie.getNombreEssais());
+        
+        Essai premier = partie.getEssai(0);
+        System.out.println(premier.getProposition().getCode() + " / "+ premier.getResultat().getBienPlaces() + " / " + premier.getResultat().getMalPlaces());
+        
+        //Gagner au dixième essai
+        Partie partie2 = new Partie(new Combinaison("RBRV"));
+        for (int i = 0; i < 9; i++) {
+            partie2.proposer("JJOO");
+        }
+        partie2.proposer("RBRV");
+        System.out.println("Etat : " + partie2.getEtat());
+        System.out.println("Nombre d'essais : " + partie2.getNombreEssais());
+        System.out.println("Secret révélé : " + partie2.getSecretPublic());
+
+        boolean retour3 = partie2.proposer("JJOO");
+        System.out.println("Nouvelle proposition acceptée : " + retour3);
+        System.out.println("Nombre d'essais : " + partie2.getNombreEssais());
+        
+        Essai dernier = partie2.getEssai(9);
+        System.out.println(dernier.getProposition().getCode() + " / "+ dernier.getResultat().getBienPlaces() + " / " + dernier.getResultat().getMalPlaces());
+        
+        //Plus d'essai
+        Partie partie3 = new Partie(new Combinaison("RBRV"));
+        for (int i = 0; i < 10; i++) {
+            partie3.proposer("JJOO");
+        }
+        System.out.println("Etat : " + partie3.getEtat());
+        System.out.println("Nombre d'essais : " + partie3.getNombreEssais());
+        System.out.println("Secret révélé : " + partie3.getSecretPublic());
+        
+        Essai premierEssai = partie3.getEssai(0);
+        System.out.println("Premier essai : "+ premierEssai.getProposition().getCode() + " / "+ premierEssai.getResultat().getBienPlaces() + " / "+ premierEssai.getResultat().getMalPlaces());
+        Essai dernierEssai = partie3.getEssai(9);
+        
+        System.out.println("Dernier essai : "+ dernierEssai.getProposition().getCode() + " / "+ dernierEssai.getResultat().getBienPlaces() + " / "+ dernierEssai.getResultat().getMalPlaces());
+
     }
     public static void afficherLigne(int numero,Essai essai){
         System.out.print(numero + " ");
