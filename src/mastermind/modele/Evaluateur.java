@@ -31,10 +31,6 @@ public class Evaluateur {
                  resteProposition[indiceP]++;
              }
          }
-         //temporaire pour le premier passage
-         System.out.println("BP = " + bienPlaces);
-         System.out.println("Secret restant : " + Arrays.toString(resteSecret));
-         System.out.println("Proposition restante : " + Arrays.toString(resteProposition));
          
          //Deuxième passage 
          for (int i = 0; i < 6; i++) {
