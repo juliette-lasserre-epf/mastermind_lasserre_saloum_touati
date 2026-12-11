@@ -72,7 +72,7 @@ public class Partie {
 
         return true;
     }
-    /*public boolean estTerminee() {
+    public boolean estTerminee() {
         return !etat.equals("en cours");
     }
 
@@ -84,5 +84,5 @@ public class Partie {
 
         return "? ? ? ?";
     }
-    */
+    
 }
